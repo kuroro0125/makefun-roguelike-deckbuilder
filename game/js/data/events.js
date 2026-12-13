@@ -1,0 +1,73 @@
+// Events: branching story encounters on the map, each choice carrying a concrete outcome.
+export const EVENTS = [
+  { id:'ev_flooded_shrine', name:'The Flooded Shrine', glyph:'⛩️',
+    text:'A shrine stands knee-deep in black water. Coins glint on its altar, and something glints back.',
+    choices:[
+      { label:'Take the offering coins', detail:'Gain 80 Gold, but take a curse.', outcome:{gold:80,curse:true} },
+      { label:'Pray at the altar', detail:'Heal 25% of your Max HP.', outcome:{healPct:25} },
+      { label:'Leave it be', detail:'Walk away dry and unburdened.', outcome:{} },
+    ] },
+  { id:'ev_wandering_tinker', name:'The Wandering Tinker', glyph:'🧰',
+    text:'A tinker rows a door through the flooded gallery, lanterns clinking like bells. "Trade?"',
+    choices:[
+      { label:'Buy a relic (100 Gold)', detail:'Lose 100 Gold. Gain a random relic.', outcome:{gold:-100,relic:true} },
+      { label:'Sell a memory', detail:'Lose 8 HP. Gain 90 Gold.', outcome:{hp:-8,gold:90} },
+      { label:'Wave and pass', detail:'Nothing happens.', outcome:{} },
+    ] },
+  { id:'ev_memory_pool', name:'Pool of Memories', glyph:'🪞',
+    text:'The pool shows your face, younger. It offers to trade one memory for another.',
+    choices:[
+      { label:'Trade a memory', detail:'Remove a card from your deck.', outcome:{removeCard:true} },
+      { label:'Sharpen a memory', detail:'Upgrade a random card.', outcome:{upgradeRandom:true} },
+      { label:'Drink deep', detail:'Gain 6 Max HP, lose 6 HP.', outcome:{maxHp:6,hp:-6} },
+    ] },
+  { id:'ev_trapped_keeper', name:'The Trapped Keeper', glyph:'🪤',
+    text:'A keeper is pinned under a fallen beam, lantern sputtering. Freeing them will take blood or time.',
+    choices:[
+      { label:'Lift the beam yourself', detail:'Lose 10 HP. Gain a random card.', outcome:{hp:-10,card:'random'} },
+      { label:'Share your light', detail:'Lose 40 Gold in oil. Gain a potion.', outcome:{gold:-40,potion:true} },
+      { label:'Keep climbing', detail:'Their light fades behind you.', outcome:{} },
+    ] },
+  { id:'ev_ember_nest', name:'Ember Nest', glyph:'🪺',
+    text:'Something nested here out of cinders and old letters. The eggs tick like cooling clocks.',
+    choices:[
+      { label:'Crack an egg', detail:'Gain a rare card, lose 12 HP.', outcome:{card:'rare',hp:-12} },
+      { label:'Gather ember shards', detail:'Gain 3 Ember Shards.', outcome:{shards:3} },
+      { label:'Back away slowly', detail:'Whatever hatches, not today.', outcome:{} },
+    ] },
+  { id:'ev_drowned_library', name:'The Drowned Library', glyph:'📚',
+    text:'Shelves rise from the water like ribs. One dry book remains, chained and humming.',
+    choices:[
+      { label:'Read the dry book', detail:'Upgrade a random card. Lose 5 HP.', outcome:{upgradeRandom:true,hp:-5} },
+      { label:'Search the shelves', detail:'Gain a random card.', outcome:{card:'random'} },
+      { label:'Take the chain', detail:'Gain 50 Gold.', outcome:{gold:50} },
+    ] },
+  { id:'ev_ferryman', name:'The Ferryman', glyph:'🚣',
+    text:'"Fare is a memory, or coin, or a fight," says the ferryman, not looking up. "Choose."',
+    choices:[
+      { label:'Pay 60 Gold', detail:'Lose 60 Gold. Heal 20% of your Max HP on the ride.', outcome:{gold:-60,healPct:20} },
+      { label:'Fight for passage', detail:'Fight an elite enemy.', outcome:{fight:'elite'} },
+      { label:'Swim instead', detail:'Lose 9 HP to the cold current.', outcome:{hp:-9} },
+    ] },
+  { id:'ev_golden_moth', name:'The Golden Moth', glyph:'🦋',
+    text:'A moth the size of a cat circles your lantern, shedding gold dust with every wingbeat.',
+    choices:[
+      { label:'Catch the dust', detail:'Gain 70 Gold.', outcome:{gold:70} },
+      { label:'Follow it', detail:'It leads you to a hidden cache: gain a relic, lose 8 HP.', outcome:{relic:true,hp:-8} },
+      { label:'Shoo it away', detail:'Your light is your own.', outcome:{} },
+    ] },
+  { id:'ev_old_well', name:'The Old Well', glyph:'🕳️',
+    text:'A well in the middle of the stair. From below: your own voice, asking for help.',
+    choices:[
+      { label:'Climb down', detail:'Fight a normal enemy. Gain 60 Gold.', outcome:{fight:'normal',gold:60} },
+      { label:'Lower your lantern', detail:'Gain a potion and 2 Ember Shards.', outcome:{potion:true,shards:2} },
+      { label:'Cover the well', detail:'Some voices should stay below.', outcome:{} },
+    ] },
+  { id:'ev_restless_statue', name:'The Restless Statue', glyph:'🗿',
+    text:'A statue of the first keeper. Its stone hands are open, waiting for an offering or a weapon.',
+    choices:[
+      { label:'Offer 50 Gold', detail:'Lose 50 Gold. Gain 8 Max HP.', outcome:{gold:-50,maxHp:8} },
+      { label:'Pry out its gem eye', detail:'Gain 120 Gold, take a curse.', outcome:{gold:120,curse:true} },
+      { label:'Bow and move on', detail:'Heal 10% of your Max HP.', outcome:{healPct:10} },
+    ] },
+];
