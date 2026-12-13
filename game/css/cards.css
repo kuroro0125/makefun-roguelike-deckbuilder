@@ -1,0 +1,168 @@
+/* LANTERNFALL cards: card faces, rarity frames, relic and potion chips. */
+
+/* ---------- card frame ---------- */
+.card{
+  --hue:40; --frame:#7d93a8; --frame-2:#4c637a;
+  position:relative;width:172px;height:246px;flex:0 0 auto;
+  border-radius:13px;padding:9px 10px 10px;
+  display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;
+  color:var(--parchment-ink);
+  background:
+    linear-gradient(170deg,rgba(255,255,255,.35),transparent 34%),
+    linear-gradient(180deg,#f6ead0 0%,var(--parchment) 42%,#e2cd9e 100%);
+  border:3px solid var(--frame);
+  box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 0 0 2px rgba(58,44,24,.25),
+             inset 0 0 22px rgba(160,120,50,.28);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+}
+.card::before{ /* inner gilt rule */
+  content:"";position:absolute;inset:4px;border-radius:9px;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--frame) 65%,transparent);
+}
+.card.rarity-starter{--frame:#8fa8ba;--frame-2:#5a7186}
+.card.rarity-common{--frame:#7d93a8;--frame-2:#4c637a}
+.card.rarity-uncommon{--frame:#2fbfae;--frame-2:#17796e}
+.card.rarity-rare{--frame:#e9b93c;--frame-2:#9c7414}
+.card.rarity-curse{--frame:#5b2a72;--frame-2:#2a1038;
+  background:linear-gradient(180deg,#3a2b47,#241733 55%,#180e26);color:#d9c8ec}
+.card.cls-warden{--cls:var(--warden)} .card.cls-witch{--cls:var(--witch)}
+.card.cls-tide{--cls:var(--tide)} .card.cls-neutral{--cls:var(--neutral)}
+.card.small{width:136px;height:196px;padding:7px 8px 8px;border-radius:11px}
+.card.small .card-name{font-size:13.5px}
+.card.small .card-text{font-size:11.5px;line-height:1.32}
+.card.small .card-glyph{font-size:40px}
+.card.small .card-cost{width:32px;height:32px;font-size:17px;top:-9px;left:-9px}
+
+/* cost orb */
+.card-cost{
+  position:absolute;top:-11px;left:-11px;z-index:3;
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:21px;color:#2a1c05;
+  background:radial-gradient(circle at 34% 30%,#fff3cf 0%,var(--amber-2) 38%,var(--amber) 62%,var(--amber-deep) 100%);
+  border:2px solid #8a5a12;
+  box-shadow:0 3px 10px rgba(0,0,0,.55),0 0 14px rgba(255,179,71,.55),inset 0 -3px 6px rgba(120,64,0,.45);
+}
+.card-cost.x-cost{font-size:19px}
+.card.rarity-curse .card-cost{
+  color:#e6d4ff;background:radial-gradient(circle at 34% 30%,#8a5bb0,#4a2566 65%,#2a1038);
+  border-color:#1c0a2a;box-shadow:0 3px 10px rgba(0,0,0,.6),0 0 12px rgba(140,80,220,.5)}
+.card-cost.unaffordable{filter:grayscale(.85) brightness(.75);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+
+/* name banner */
+.card-name{
+  font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.12;
+  text-align:center;padding:3px 6px 4px 14px;border-radius:6px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--frame) 34%,#f6ead0),color-mix(in srgb,var(--frame) 52%,#e8d5a8));
+  border:1px solid color-mix(in srgb,var(--frame-2) 70%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card.rarity-curse .card-name{background:linear-gradient(180deg,#4a3060,#33204a);color:#ecdfff}
+.card.upgraded .card-name{color:#8a5a00;text-shadow:0 0 8px rgba(255,200,60,.75)}
+.card.upgraded{box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 18px rgba(255,196,64,.45),
+  inset 0 0 0 2px rgba(138,90,0,.35),inset 0 0 22px rgba(200,150,40,.35)}
+.card.upgraded .card-art{box-shadow:inset 0 0 26px hsla(var(--hue),90%,60%,.55),inset 0 0 0 1px rgba(255,210,100,.6)}
+
+/* art window */
+.card-art{
+  position:relative;height:86px;margin-top:7px;border-radius:8px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 50% 62%,hsla(var(--hue),95%,68%,.95) 0%,hsla(var(--hue),85%,45%,.75) 34%,hsla(var(--hue),70%,18%,.9) 72%,#0a1420 100%);
+  border:2px solid color-mix(in srgb,var(--frame-2) 80%,#000);
+  box-shadow:inset 0 0 18px rgba(0,0,0,.55);
+}
+.card.small .card-art{height:64px}
+.card-art::after{ /* horizon shimmer */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:26%;
+  background:linear-gradient(180deg,transparent,rgba(4,10,16,.65));pointer-events:none}
+.card-glyph{
+  font-size:52px;line-height:1;z-index:1;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.65)) drop-shadow(0 0 12px hsla(var(--hue),95%,70%,.8));
+}
+.card-art .card-cls-gem{
+  position:absolute;top:5px;right:6px;z-index:2;width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--cls,#c9b48a) 60%);
+  border:1px solid rgba(0,0,0,.45);box-shadow:0 0 8px var(--cls,#c9b48a)}
+
+/* type line + rules */
+.card-type{
+  margin-top:6px;text-align:center;font-size:10.5px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:#6b5636;
+}
+.card.rarity-curse .card-type{color:#b79ad6}
+.card-type .card-rarity-word{color:var(--frame-2)}
+.card.rarity-rare .card-type .card-rarity-word{color:#9c7414}
+.card.rarity-uncommon .card-type .card-rarity-word{color:#17796e}
+.card-text{
+  flex:1;margin-top:4px;padding:6px 7px;border-radius:7px;
+  font-size:13px;line-height:1.38;text-align:center;
+  background:rgba(255,251,238,.55);border:1px solid rgba(120,90,40,.28);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.card.rarity-curse .card-text{background:rgba(20,10,34,.55);border-color:rgba(150,100,220,.35)}
+.card-text b,.card-text strong{color:#8a4b00}
+.card.rarity-curse .card-text b{color:#e0b3ff}
+.card-keywords{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.card-keywords .kw{
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:1px 7px;border-radius:99px;color:#5c451f;
+  background:rgba(255,179,71,.32);border:1px solid rgba(160,105,20,.5)}
+.card-foot{
+  margin-top:5px;display:flex;justify-content:space-between;align-items:center;
+  font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a744c}
+.card.rarity-curse .card-foot{color:#9a7fc0}
+
+/* states */
+.card.playable{cursor:pointer}
+.card.playable:hover,.card.hoverable:hover{
+  transform:translateY(-14px) scale(1.06);z-index:30;
+  box-shadow:0 18px 34px rgba(0,0,0,.65),0 0 22px rgba(255,179,71,.4),
+             inset 0 0 0 2px rgba(58,44,24,.25)}
+.card.selected{
+  transform:translateY(-20px) scale(1.07);z-index:31;
+  border-color:var(--amber);
+  box-shadow:0 18px 36px rgba(0,0,0,.7),0 0 28px rgba(255,179,71,.75)}
+.card.unplayable{filter:saturate(.45) brightness(.72)}
+.card.unplayable:hover{transform:none}
+.card.disabled{filter:grayscale(.7) brightness(.65);pointer-events:none}
+.card.sold{filter:grayscale(.9) brightness(.55)}
+.card .price-tag,.card-price{
+  position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);z-index:4;
+  padding:2px 12px;border-radius:99px;white-space:nowrap;
+  font-weight:800;font-size:14px;color:#2a1c05;
+  background:linear-gradient(180deg,#ffe9a8,var(--gold) 60%,#d9a51f);
+  border:1px solid #8a5a12;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.card .price-tag.cant-afford,.card-price.cant-afford{
+  background:linear-gradient(180deg,#8b97a1,#5d6b76);color:#e8eef2;border-color:#39454e}
+
+/* rows of cards (rewards, shop, deck grid cells) */
+.card-row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;padding:14px 6px 20px}
+.deck-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:10px 4px 18px}
+
+/* ---------- relics & potions ---------- */
+.relic,.potion{
+  position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:2px;
+  user-select:none;-webkit-user-select:none}
+.relic-glyph,.potion-glyph{
+  width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#33566e,#152c3d 70%);
+  border:2px solid var(--line);box-shadow:0 4px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.relic.rarity-uncommon .relic-glyph{border-color:#2fbfae;box-shadow:0 0 12px rgba(47,191,174,.4)}
+.relic.rarity-rare .relic-glyph{border-color:#e9b93c;box-shadow:0 0 14px rgba(233,185,60,.5)}
+.relic.rarity-boss .relic-glyph{border-color:#ff7a3c;box-shadow:0 0 16px rgba(255,122,60,.6)}
+.potion-glyph{border-radius:14px 14px 18px 18px;background:radial-gradient(circle at 35% 25%,#4a3a63,#1d1730 72%)}
+.potion.empty .potion-glyph{opacity:.32;filter:grayscale(1)}
+.relic-name,.potion-name{font-size:11.5px;font-weight:700;text-align:center;color:var(--parchment);max-width:110px;line-height:1.2}
+.relic-text,.potion-text{font-size:11px;color:var(--muted);text-align:center;max-width:150px;line-height:1.35}
+.relic.small .relic-glyph,.potion.small .potion-glyph{width:34px;height:34px;font-size:18px}
+.relic.clickable,.potion.clickable{cursor:pointer}
+.relic.clickable:hover .relic-glyph,.potion.clickable:hover .potion-glyph{
+  transform:translateY(-2px) scale(1.08);border-color:var(--amber)}
+.relic .price-tag,.potion .price-tag{
+  padding:1px 10px;border-radius:99px;font-weight:800;font-size:13px;color:#2a1c05;
+  background:linear-gradient(180deg,#ffe9a8,var(--gold) 60%,#d9a51f);border:1px solid #8a5a12}
+.relic.sold,.potion.sold{filter:grayscale(.9) brightness(.55);pointer-events:none}
