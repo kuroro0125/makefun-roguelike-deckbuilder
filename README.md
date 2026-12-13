@@ -4,7 +4,7 @@
 ![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/kuroro0125/makefun-roguelike-deckbuilder/rank.svg)
 ![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/kuroro0125/makefun-roguelike-deckbuilder/reward.svg)
 
-Entered in the make.fun bounty: https://make.fun/c/best-roguelike-deckbuilder-game-20261212-1600
+Entered in the make.fun bounty: https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600
 
 **Scope inventory:** 3 playable classes with distinct starting decks and
 synergies (block / burn / draw-energy), 51 cards with upgrades, 15 enemies
